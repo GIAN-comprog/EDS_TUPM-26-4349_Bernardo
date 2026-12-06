@@ -1,0 +1,17 @@
+{% extends 'base_auth.html' %}
+{% block title %}Sign up - Heart Rate Recovery{% endblock %}
+{% block content %}
+<h1>Create account</h1>
+<p class="sub">Register to explore the wearable heart-rate recovery analysis.</p>
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="field">{{ form.email.label }}{{ form.email(placeholder="you@tup.edu.ph", autocomplete="email") }}
+    {% for e in form.email.errors %}<small class="err">{{ e }}</small>{% endfor %}</div>
+  <div class="field">{{ form.password.label }}{{ form.password(placeholder="At least 8 characters", autocomplete="new-password") }}
+    {% for e in form.password.errors %}<small class="err">{{ e }}</small>{% endfor %}</div>
+  <div class="field">{{ form.confirm.label }}{{ form.confirm(placeholder="Repeat password", autocomplete="new-password") }}
+    {% for e in form.confirm.errors %}<small class="err">{{ e }}</small>{% endfor %}</div>
+  {{ form.submit(class_="btn") }}
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a> &middot; <a href="{{ url_for('home') }}">Home</a></p>
+{% endblock %}

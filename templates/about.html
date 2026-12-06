@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<h2>Methodology</h2>
+<div class="panel"><h3>Dataset source</h3>
+  <p>{{ t.dataset_name }} by {{ t.dataset_authors }}. {{ t.device }}.</p>
+  <p><a href="{{ t.dataset_url }}">{{ t.dataset_url }}</a> &middot; DOI <a href="{{ t.dataset_doi }}">{{ t.dataset_doi }}</a><br>
+  License: {{ t.dataset_license }}. Data are measured, not synthetic. The files in <code>data/raw</code> are unmodified copies.</p></div>
+<div class="panel"><h3>Processing steps</h3>
+  <ol>
+    <li><b>Load</b> - read HR.csv (1 Hz heart rate) and tags.csv (button marks) for every aerobic and anaerobic session; verify files exist.</li>
+    <li><b>Standardize</b> - convert to numbers, record conversion failures, flag HR outside the plausible 30-220 bpm range.</li>
+    <li><b>Filter</b> - approved unique filter: {{ t.filter_description }}</li>
+    <li><b>Clean</b> - exclude split recordings and sessions whose tags/HR windows cannot support the recovery definition; remove duplicates; flag (not delete) IQR outliers.</li>
+    <li><b>Analyze</b> - NumPy statistics, correlation and group comparison.</li>
+    <li><b>Visualize / Export</b> - static PNG graphs and Plotly HTML animations, plus CSV/JSON tables.</li>
+    <li><b>Present</b> - protected Flask views.</li>
+  </ol></div>
+<div class="panel"><h3>Definitions</h3>
+  <p>HR<sub>end</sub> = mean HR in the 10 s before the end-of-exercise tag. HR<sub>60</sub> = mean HR in the 10 s centred 60 s after it.
+     <b>HRR60 = HR<sub>end</sub> - HR<sub>60</sub></b> (bpm). Standard deviation and variance use NumPy <code>ddof=1</code> (sample).
+     Skewness is the moment coefficient g1 = m3/m2<sup>1.5</sup>. Outliers: values beyond Q1-1.5 IQR or Q3+1.5 IQR.</p></div>
+<div class="panel"><h3>Limitations</h3>
+  <ul>
+    <li>Heart rate is derived from wrist PPG and is vulnerable to motion artifacts during cycling.</li>
+    <li>Healthy volunteers aged 18-30; results do not apply to clinical populations and make no diagnostic claim.</li>
+    <li>The end of exercise is taken from device button tags pressed by hand, so timing has small uncertainty.</li>
+    <li>Statistical outliers are not automatically sensor faults or abnormal physiology; associations are not causation.</li>
+    <li>Cumulative-session animation is cross-sectional (different people), not a time series.</li>
+  </ul></div>
+<div class="panel"><h3>Relationship to the paper</h3>
+  <p>The IEEE paper reports the same filtered subset, definitions, tables and figures that the dashboard regenerates.</p></div>
+{% endblock %}

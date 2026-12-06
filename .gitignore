@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/
+*.db
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+*.sqlite
+*.sqlite3     

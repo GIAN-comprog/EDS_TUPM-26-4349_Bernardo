@@ -1,0 +1,5 @@
+stage,rows_in,rows_out,note
+1 Load,63,63,0 folder(s) skipped (missing files / bad name)
+2 Standardize,63,63,"0 non-numeric HR sample(s) -> NaN; 0 HR sample(s) outside [30, 220] bpm -> NaN (flagged)"
+3 Filter,63,37,"Cohort V1 only (participants S01-S18, original protocol: 4-min cool-down, three 30-s Wingate sprints for the anaerobic test)."
+4 Clean,37,33,"4 excluded, 0 duplicate(s) removed; outliers flagged, not removed. Listwise deletion: sessions with an invalid HR window (<5 valid samples) are excluded and logged."

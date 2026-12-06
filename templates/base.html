@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ 'BIO-01' }} Heart Rate Recovery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <img src="{{ url_for('static', filename='images/TUP_LOGO.webp') }}" alt="TUP Logo">
+  <div><h1>Heart Rate Recovery Analytics</h1><p class="tag">BIO-01 &middot; Biomedical and Wearable Systems</p></div>
+</header>
+<nav>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('about') }}">Methodology</a>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('data_view') }}">Dataset &amp; Cleaning</a>
+    <span class="spacer"></span>
+    <span class="who">{{ current_user.email }}</span>
+    <form method="POST" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="linkbtn">Sign out</button>
+    </form>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{{ url_for('login') }}">Sign in</a>
+    <a href="{{ url_for('register') }}">Sign up</a>
+  {% endif %}
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Technological University of the Philippines Manila &middot; Computer Programming 1 Final Project &middot; Data: PhysioNet (ODC-By 1.0)</footer>
+</body>
+</html>

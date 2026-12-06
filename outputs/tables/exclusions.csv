@@ -1,0 +1,5 @@
+participant,session,reason
+S11,AEROBIC,recording split in two files (_a); documented in dataset
+S11,AEROBIC,recording split in two files (_b); documented in dataset
+S16,ANAEROBIC,recording split in two files (_a); documented in dataset
+S16,ANAEROBIC,recording split in two files (_b); documented in dataset

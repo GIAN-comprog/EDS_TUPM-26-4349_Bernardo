@@ -1,0 +1,10 @@
+{% extends 'base_auth.html' %}
+{% block title %}Signed out - Heart Rate Recovery{% endblock %}
+{% block content %}
+<svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 l16 -17"/></svg>
+<h1>You have been signed out</h1>
+<p class="sub">Your session has ended. Protected pages now require you to sign in again.</p>
+<svg class="flat" viewBox="0 0 300 40" aria-hidden="true"><path pathLength="1" d="M0 20 H60 L70 6 L82 34 L92 20 H300"/></svg>
+<a class="btn" href="{{ url_for('login') }}">Sign in again</a>
+<p class="alt"><a href="{{ url_for('home') }}">Back to home</a></p>
+{% endblock %}

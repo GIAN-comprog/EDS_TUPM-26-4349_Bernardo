@@ -1,0 +1,525 @@
+{
+  "generated_at": "2026-12-06T21:52:20",
+  "topic": {
+    "topic_id": "BIO-01",
+    "title": "Heart Rate Recovery After Aerobic and Anaerobic Cycling Measured by a Wrist-Worn Wearable: A Flask-Based Analytics Dashboard",
+    "pillar": "Biomedical and Wearable Systems",
+    "problem": "Heart rate recovery (HRR) - how quickly heart rate falls after exercise stops - is a common indicator of cardiovascular and autonomic response. Wearables make HRR observable outside the laboratory, but their derived heart-rate signal is noisy and the exercise type changes the recovery pattern.",
+    "research_question": "How does 60-second heart rate recovery (HRR60) measured by a wrist-worn Empatica E4 differ between aerobic and anaerobic cycling sessions, and how is it associated with the heart rate reached at the end of exercise?",
+    "dataset_name": "Wearable Device Dataset from Induced Stress and Structured Exercise Sessions (v1.0.1)",
+    "dataset_url": "https://physionet.org/content/wearable-device-dataset/1.0.1/",
+    "dataset_doi": "https://doi.org/10.13026/he0v-tf17",
+    "dataset_license": "Open Data Commons Attribution License v1.0 (ODC-By 1.0)",
+    "filter_description": "Cohort V1 only (participants S01-S18, original protocol: 4-min cool-down, three 30-s Wingate sprints for the anaerobic test).",
+    "ddof_note": "Sample standard deviation and variance (NumPy ddof=1): the volunteers are a sample.",
+    "device": "Empatica E4 wristband (PPG-derived heart rate, 1 Hz)"
+  },
+  "n_sessions_analyzed": 33,
+  "n_participants": 18,
+  "group_sizes": {
+    "ANAEROBIC": 17,
+    "AEROBIC": 16
+  },
+  "trace": [
+    {
+      "stage": "1 Load",
+      "rows_in": 63,
+      "rows_out": 63,
+      "note": "0 folder(s) skipped (missing files / bad name)"
+    },
+    {
+      "stage": "2 Standardize",
+      "rows_in": 63,
+      "rows_out": 63,
+      "note": "0 non-numeric HR sample(s) -> NaN; 0 HR sample(s) outside [30, 220] bpm -> NaN (flagged)"
+    },
+    {
+      "stage": "3 Filter",
+      "rows_in": 63,
+      "rows_out": 37,
+      "note": "Cohort V1 only (participants S01-S18, original protocol: 4-min cool-down, three 30-s Wingate sprints for the anaerobic test)."
+    },
+    {
+      "stage": "4 Clean",
+      "rows_in": 37,
+      "rows_out": 33,
+      "note": "4 excluded, 0 duplicate(s) removed; outliers flagged, not removed. Listwise deletion: sessions with an invalid HR window (<5 valid samples) are excluded and logged."
+    }
+  ],
+  "load_notes": [],
+  "filter_notes": [
+    "Stage 3 (session table): cohort == V1 -> 63 to 37 sessions"
+  ],
+  "exclusions": [
+    {
+      "participant": "S11",
+      "session": "AEROBIC",
+      "reason": "recording split in two files (_a); documented in dataset"
+    },
+    {
+      "participant": "S11",
+      "session": "AEROBIC",
+      "reason": "recording split in two files (_b); documented in dataset"
+    },
+    {
+      "participant": "S16",
+      "session": "ANAEROBIC",
+      "reason": "recording split in two files (_a); documented in dataset"
+    },
+    {
+      "participant": "S16",
+      "session": "ANAEROBIC",
+      "reason": "recording split in two files (_b); documented in dataset"
+    }
+  ],
+  "duplicates_removed": 0,
+  "stats": {
+    "descriptive": {
+      "hrr60_bpm": {
+        "n": 33,
+        "mean": 7.5429201101928385,
+        "median": 8.761818181818157,
+        "std": 23.770319889141295,
+        "variance": 565.0281076321062,
+        "min": -47.196363636363614,
+        "max": 66.22454545454548,
+        "range": 113.42090909090909,
+        "q1": -3.1418181818181665,
+        "q3": 17.131818181818176,
+        "iqr": 20.273636363636342,
+        "skewness": 0.20237271543770705,
+        "outlier_low_bound": -33.55227272727268,
+        "outlier_high_bound": 47.54227272727269,
+        "outliers_flagged": 3
+      },
+      "hr_end_bpm": {
+        "n": 33,
+        "mean": 119.9607438016529,
+        "median": 119.06909090909089,
+        "std": 25.02325078353219,
+        "variance": 626.1630797755445,
+        "min": 72.0918181818182,
+        "max": 167.13181818181818,
+        "range": 95.03999999999998,
+        "q1": 101.2390909090909,
+        "q3": 138.2190909090909,
+        "iqr": 36.980000000000004,
+        "skewness": 0.10535038994260908,
+        "outlier_low_bound": 45.7690909090909,
+        "outlier_high_bound": 193.6890909090909,
+        "outliers_flagged": 0
+      }
+    },
+    "correlation": {
+      "pearson": {
+        "r": 0.46756787571839237,
+        "note": ""
+      },
+      "spearman": {
+        "r": 0.5370989304812834,
+        "note": ""
+      },
+      "n": 33,
+      "pair": [
+        "hrr60_bpm",
+        "hr_end_bpm"
+      ]
+    },
+    "comparison": {
+      "hrr60_bpm": {
+        "groups": {
+          "AEROBIC": {
+            "n": 16,
+            "mean": 7.611988636363635,
+            "median": 9.000909090909097,
+            "std": 11.043140579260305,
+            "variance": 121.95095385330562,
+            "min": -23.57181818181816,
+            "max": 21.35909090909091,
+            "range": 44.93090909090907,
+            "q1": 6.068181818181827,
+            "q3": 15.640454545454531,
+            "iqr": 9.572272727272704,
+            "skewness": -1.520533719332097,
+            "outlier_low_bound": -8.290227272727229,
+            "outlier_high_bound": 29.998863636363588,
+            "outliers_flagged": 2
+          },
+          "ANAEROBIC": {
+            "n": 17,
+            "mean": 7.477914438502677,
+            "median": 2.5045454545454504,
+            "std": 31.87033002213022,
+            "variance": 1015.7179357194947,
+            "min": -47.196363636363614,
+            "max": 66.22454545454548,
+            "range": 113.42090909090909,
+            "q1": -15.961818181818202,
+            "q3": 25.89636363636366,
+            "iqr": 41.85818181818186,
+            "skewness": 0.23519636261254576,
+            "outlier_low_bound": -78.749090909091,
+            "outlier_high_bound": 88.68363636363645,
+            "outliers_flagged": 0
+          }
+        },
+        "difference": {
+          "mean_difference": 0.13407419786095787,
+          "cohens_d": 0.005551595540731058
+        }
+      },
+      "hr_end_bpm": {
+        "groups": {
+          "AEROBIC": {
+            "n": 16,
+            "mean": 124.55857954545453,
+            "median": 121.37272727272726,
+            "std": 27.403955910703566,
+            "variance": 750.976799555785,
+            "min": 79.93636363636364,
+            "max": 167.13181818181818,
+            "range": 87.19545454545454,
+            "q1": 104.14090909090908,
+            "q3": 143.7354545454545,
+            "iqr": 39.594545454545425,
+            "skewness": 0.1793463426530488,
+            "outlier_low_bound": 44.74909090909094,
+            "outlier_high_bound": 203.12727272727264,
+            "outliers_flagged": 0
+          },
+          "ANAEROBIC": {
+            "n": 17,
+            "mean": 115.63336898395721,
+            "median": 119.06909090909089,
+            "std": 22.52218368247032,
+            "variance": 507.2487578269323,
+            "min": 72.0918181818182,
+            "max": 153.30545454545452,
+            "range": 81.21363636363633,
+            "q1": 101.2390909090909,
+            "q3": 128.28727272727272,
+            "iqr": 27.048181818181817,
+            "skewness": -0.2920153425300682,
+            "outlier_low_bound": 60.66681818181818,
+            "outlier_high_bound": 168.85954545454544,
+            "outliers_flagged": 0
+          }
+        },
+        "difference": {
+          "mean_difference": 8.925210561497323,
+          "cohens_d": 0.3569565443824646
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "distribution": "Across n=33 sessions, hrr60_bpm has mean 7.5 bpm, median 8.8 bpm (mean - median = -1.2), SD 23.8 bpm. The distribution is roughly symmetric (skewness 0.20) and 3 value(s) were flagged by the 1.5xIQR rule. A flag marks an unusual value only; it is not proof of a sensor fault or abnormal physiology.",
+    "comparison": "AEROBIC (n=16) had mean hrr60_bpm 7.6 bpm versus 7.5 bpm for ANAEROBIC (n=17); difference +0.1 bpm (Cohen's d = 0.01). This describes the observed sample and does not by itself show that exercise type causes the difference.",
+    "correlation": "Pearson r = 0.47 (moderate positive) and Spearman rho = 0.54 between hr_end_bpm and hrr60_bpm (n=33). Association is not causation, and Pearson r captures linear relationships only; the two sessions types are pooled here.",
+    "curves": "AEROBIC: mean HR 125 bpm at t=0 s and 117 bpm at t=60 s; ANAEROBIC: mean HR 116 bpm at t=0 s and 108 bpm at t=60 s. Curves are means of wrist-PPG-derived heart rate and can be affected by motion artifacts.",
+    "anim1": "Press Play to watch the group-mean heart rate fall after t = 0 s (end of exercise). Compare how fast each exercise type declines.",
+    "anim2": "Press Play to watch sessions appear one by one. This shows how the scatter pattern builds up as the sample grows; frames are not time."
+  },
+  "figures": [
+    {
+      "file": "fig1_hrr60_histogram.png",
+      "type": "Histogram",
+      "title": "Distribution of HRR60",
+      "question": "How are HRR60 values distributed, and do the two session types overlap? (n = 16 aerobic, 17 anaerobic sessions)",
+      "key": "distribution"
+    },
+    {
+      "file": "fig2_hrr60_boxplot.png",
+      "type": "Boxplot",
+      "title": "HRR60 by exercise type",
+      "question": "Does recovery differ between aerobic and anaerobic sessions? (n = 16 aerobic, 17 anaerobic sessions; triangle = mean)",
+      "key": "comparison"
+    },
+    {
+      "file": "fig3_hrr60_vs_hrend.png",
+      "type": "Scatter plot",
+      "title": "HRR60 vs. HR at end of exercise",
+      "question": "Is a higher end-of-exercise heart rate associated with a larger 60-s drop? (n = 16 aerobic, 17 anaerobic sessions)",
+      "key": "correlation"
+    },
+    {
+      "file": "fig4_recovery_curves.png",
+      "type": "Line plot",
+      "title": "Mean recovery curves",
+      "question": "How does heart rate fall over time after exercise ends (t = 0 s)? Dotted line at 60 s marks the HRR60 sample.",
+      "key": "curves"
+    }
+  ],
+  "animations": [
+    {
+      "file": "anim1_recovery_reveal.html",
+      "title": "Recovery curve reveal (time-based)",
+      "frame_variable": "Seconds relative to the end of exercise (s); valid chronological frames from the tag-defined end of exercise.",
+      "scale": "Axes are fixed across frames.",
+      "key": "anim1"
+    },
+    {
+      "file": "anim2_cumulative_sessions.html",
+      "title": "Cumulative sessions (observation-based)",
+      "frame_variable": "Number of sessions accumulated, ordered by participant ID. NOT a time axis: sessions come from different people.",
+      "scale": "Axes are fixed across frames.",
+      "key": "anim2"
+    }
+  ],
+  "preview_columns": [
+    "participant",
+    "session",
+    "cohort",
+    "hr_end_bpm",
+    "hr_peak_bpm",
+    "hr_60s_bpm",
+    "hr_120s_bpm",
+    "hrr60_bpm",
+    "hrr120_bpm",
+    "hrr60_pct",
+    "exercise_duration_s",
+    "cooldown_interval_s",
+    "hrr60_outlier_flag"
+  ],
+  "preview_rows": [
+    [
+      "S01",
+      "AEROBIC",
+      "V1",
+      95.81,
+      100.38,
+      119.38,
+      130.7,
+      -23.57,
+      -34.9,
+      -24.6,
+      1503.0,
+      235.0,
+      false
+    ],
+    [
+      "S02",
+      "AEROBIC",
+      "V1",
+      167.13,
+      167.43,
+      150.01,
+      134.12,
+      17.12,
+      33.01,
+      10.24,
+      1502.0,
+      237.0,
+      false
+    ],
+    [
+      "S03",
+      "AEROBIC",
+      "V1",
+      159.67,
+      161.0,
+      150.43,
+      128.82,
+      9.24,
+      30.85,
+      5.79,
+      900.0,
+      240.0,
+      false
+    ],
+    [
+      "S04",
+      "AEROBIC",
+      "V1",
+      166.09,
+      166.27,
+      148.96,
+      130.73,
+      17.13,
+      35.36,
+      10.31,
+      1501.0,
+      232.0,
+      false
+    ],
+    [
+      "S05",
+      "AEROBIC",
+      "V1",
+      138.22,
+      139.32,
+      130.15,
+      101.52,
+      8.07,
+      36.69,
+      5.84,
+      1438.0,
+      266.0,
+      false
+    ],
+    [
+      "S06",
+      "AEROBIC",
+      "V1",
+      113.75,
+      116.2,
+      107.37,
+      72.48,
+      6.38,
+      41.27,
+      5.61,
+      1552.0,
+      213.0,
+      false
+    ],
+    [
+      "S07",
+      "AEROBIC",
+      "V1",
+      79.94,
+      82.23,
+      69.11,
+      67.96,
+      10.83,
+      11.98,
+      13.55,
+      1117.0,
+      241.0,
+      false
+    ],
+    [
+      "S08",
+      "AEROBIC",
+      "V1",
+      129.25,
+      129.7,
+      120.49,
+      107.5,
+      8.76,
+      21.75,
+      6.78,
+      1501.0,
+      246.0,
+      false
+    ],
+    [
+      "S09",
+      "AEROBIC",
+      "V1",
+      98.35,
+      98.9,
+      98.18,
+      132.4,
+      0.17,
+      -34.05,
+      0.17,
+      1499.0,
+      236.0,
+      false
+    ],
+    [
+      "S10",
+      "AEROBIC",
+      "V1",
+      128.99,
+      129.47,
+      118.18,
+      113.91,
+      10.82,
+      15.08,
+      8.38,
+      1503.0,
+      229.0,
+      false
+    ],
+    [
+      "S13",
+      "AEROBIC",
+      "V1",
+      113.27,
+      114.47,
+      91.91,
+      70.48,
+      21.36,
+      42.79,
+      18.86,
+      1483.0,
+      248.0,
+      false
+    ],
+    [
+      "S14",
+      "AEROBIC",
+      "V1",
+      152.74,
+      153.23,
+      137.05,
+      118.68,
+      15.7,
+      34.07,
+      10.28,
+      1520.0,
+      276.0,
+      false
+    ],
+    [
+      "S15",
+      "AEROBIC",
+      "V1",
+      96.38,
+      97.37,
+      91.24,
+      84.75,
+      5.14,
+      11.63,
+      5.33,
+      1495.0,
+      238.0,
+      false
+    ],
+    [
+      "S16",
+      "AEROBIC",
+      "V1",
+      140.73,
+      142.55,
+      125.11,
+      104.21,
+      15.62,
+      36.53,
+      11.1,
+      1499.0,
+      244.0,
+      false
+    ],
+    [
+      "S17",
+      "AEROBIC",
+      "V1",
+      106.53,
+      106.55,
+      98.69,
+      94.61,
+      7.84,
+      11.91,
+      7.36,
+      1511.0,
+      238.0,
+      false
+    ]
+  ],
+  "timing": {
+    "1_load_s": 0.003921600000467151,
+    "2_standardize_s": 0.19789840001612902,
+    "3_filter_s": 0.002201800001785159,
+    "4_clean_s": 0.02266259997850284,
+    "5_analyze_s": 0.003535000025294721,
+    "6a_static_plots_s": 0.49507410000660457,
+    "6b_animations_s": 0.8430194999964442,
+    "8_export_s": 0.015495300001930445,
+    "total_s": 1.5910904000047594,
+    "hr_samples_processed": 115290,
+    "sessions_loaded": 63,
+    "conditions": "Python 3.14.7, Windows, wall-clock perf_counter"
+  }
+}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <span class="badge">Topic ID: {{ t.topic_id }}</span>
+  <h2>{{ t.title }}</h2>
+  <p>{{ t.problem }}</p>
+  <p><strong>Research question:</strong> {{ t.research_question }}</p>
+  <p><strong>Purpose of this application:</strong> after signing in, run the Python pipeline on the approved wearable dataset
+     and inspect the cleaned data, statistics, three-plus static graphs and two playable animations.</p>
+  <p>
+    {% if current_user.is_authenticated %}<a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}<a class="btn" href="{{ url_for('login') }}">Sign in</a> <a class="btn ghost" href="{{ url_for('register') }}">Create account</a>{% endif %}
+  </p>
+</section>
+{% endblock %}

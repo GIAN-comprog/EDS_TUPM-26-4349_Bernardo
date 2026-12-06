@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Dataset &amp; Cleaning{% endblock %}
+{% block content %}
+<h2>Dataset &amp; Cleaning</h2>
+{% if not r %}
+  <div class="panel"><p>No results yet. Open the <a href="{{ url_for('dashboard') }}">dashboard</a> and click <b>Run Analysis</b>.</p></div>
+{% else %}
+<div class="panel">
+  <p><b>Approved unique filter:</b> {{ r.topic.filter_description }}</p>
+  <p><b>Comparison groups:</b> {{ t.group_a }} (n={{ r.group_sizes.get(t.group_a, 0) }}) vs {{ t.group_b }} (n={{ r.group_sizes.get(t.group_b, 0) }})</p>
+  {% for n in r.filter_notes %}<p class="muted">{{ n }}</p>{% endfor %}
+</div>
+<h3>Cleaned-data preview ({{ r.preview_rows|length }} of {{ r.n_sessions_analyzed }} rows)</h3>
+<div class="scroll"><table>
+  <tr>{% for c in r.preview_columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for row in r.preview_rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+<h3>Row-count trace</h3>
+<table><tr><th>Stage</th><th>In</th><th>Out</th><th>Note</th></tr>
+  {% for s in r.trace %}<tr><td>{{ s.stage }}</td><td>{{ s.rows_in }}</td><td>{{ s.rows_out }}</td><td>{{ s.note }}</td></tr>{% endfor %}
+</table>
+<p>Duplicates removed: {{ r.duplicates_removed }}.</p>
+<h3>Exclusions</h3>
+{% if r.exclusions %}<table><tr><th>Participant</th><th>Session</th><th>Reason</th></tr>
+  {% for e in r.exclusions %}<tr><td>{{ e.participant }}</td><td>{{ e.session }}</td><td>{{ e.reason }}</td></tr>{% endfor %}</table>
+{% else %}<p>No sessions were excluded.</p>{% endif %}
+{% if r.load_notes %}<h3>Load diagnostics</h3><ul>{% for n in r.load_notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+<h3>Downloads</h3>
+<ul>
+  {% for f in ['cleaned_metrics.csv','recovery_curves.csv','cleaning_summary.csv','exclusions.csv','descriptive_statistics.csv','results.json'] %}
+  <li><a href="{{ url_for('protected_output', kind='tables', filename=f) }}" download>{{ f }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

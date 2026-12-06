@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Heart Rate Recovery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth">
+  <!-- animated ECG background: three scrolling heartbeat lines + floating pulses -->
+  <div class="bg" aria-hidden="true">
+    <svg class="ecg e1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path pathLength="1" d="M0 60 H200 L220 60 L235 20 L255 100 L275 60 H420 L440 60 L455 5 L478 110 L498 60 H700 L720 60 L735 25 L755 95 L775 60 H1000 L1020 60 L1035 15 L1055 105 L1075 60 H1200"/></svg>
+    <svg class="ecg e2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path pathLength="1" d="M0 60 H300 L320 60 L335 30 L355 90 L375 60 H640 L660 60 L675 10 L698 108 L718 60 H1200"/></svg>
+    <span class="pulse p1"></span><span class="pulse p2"></span><span class="pulse p3"></span>
+  </div>
+  <main class="card-wrap">
+    <section class="card">
+      <img class="logo" src="{{ url_for('static', filename='images/TUP_LOGO.webp') }}" alt="TUP Logo">
+      <div class="heart" aria-hidden="true">&#10084;</div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</body>
+</html>

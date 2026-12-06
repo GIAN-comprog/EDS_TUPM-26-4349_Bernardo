@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Research Dashboard{% endblock %}
+{% block content %}
+<div class="titlebar">
+  <div><h2>Research Dashboard</h2><p class="muted">{{ t.topic_id }} &middot; {{ t.title }}</p></div>
+  <form method="POST" action="{{ url_for('run_analysis_route') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">{{ 'Refresh Results' if r else 'Run Analysis' }}</button>
+  </form>
+</div>
+
+{% if not r %}
+  <div class="panel"><p>No results yet. Click <b>Run Analysis</b> to execute the pipeline on the approved dataset
+  (<code>{{ t.dataset_name }}</code>).</p></div>
+{% else %}
+  {% set A = t.group_a %}{% set B = t.group_b %}
+  {% set va = t.var_a %}{% set vb = t.var_b %}
+  {% set d = r.stats.descriptive[va] %}
+  <div class="cards">
+    <div class="stat"><span>Sessions analyzed</span><b>{{ r.n_sessions_analyzed }}</b><small>{{ r.n_participants }} participants</small></div>
+    <div class="stat"><span>{{ A }}</span><b>{{ r.group_sizes.get(A, 0) }}</b><small>sessions</small></div>
+    <div class="stat"><span>{{ B }}</span><b>{{ r.group_sizes.get(B, 0) }}</b><small>sessions</small></div>
+    <div class="stat"><span>Mean HRR60</span><b>{{ d.mean|fmt(1) }}</b><small>bpm (SD {{ d.std|fmt(1) }})</small></div>
+  </div>
+  <div class="panel">
+    <p><b>Dataset:</b> <a href="{{ r.topic.dataset_url }}">{{ r.topic.dataset_name }}</a> ({{ r.topic.dataset_license }})</p>
+    <p><b>Selected subset:</b> {{ r.topic.filter_description }}</p>
+    <p><b>Generated:</b> {{ r.generated_at }} &middot; pipeline time {{ r.timing.total_s|fmt(2) }} s
+       ({{ r.timing.sessions_loaded }} sessions, {{ '{:,}'.format(r.timing.hr_samples_processed) }} HR samples; {{ r.timing.conditions }})</p>
+  </div>
+
+  <h3>Cleaning summary (row counts)</h3>
+  <table><tr><th>Stage</th><th>In</th><th>Out</th><th>Note</th></tr>
+    {% for s in r.trace %}<tr><td>{{ s.stage }}</td><td>{{ s.rows_in }}</td><td>{{ s.rows_out }}</td><td>{{ s.note }}</td></tr>{% endfor %}
+  </table>
+  <p class="muted">{{ r.exclusions|length }} session(s) excluded; see the Dataset &amp; Cleaning page for each reason.</p>
+
+  <h3>Statistical results</h3>
+  <div class="scroll"><table>
+    <tr><th>Variable (unit)</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Variance (unit&sup2;)</th><th>Skew</th><th>IQR</th><th>Range</th><th>Outliers flagged</th></tr>
+    {% for v in [va, vb] %}{% set x = r.stats.descriptive[v] %}
+    <tr><td>{{ v }} ({{ t.units[v] }})</td><td>{{ x.n }}</td><td>{{ x.mean|fmt }}</td><td>{{ x.median|fmt }}</td><td>{{ x.std|fmt }}</td>
+        <td>{{ x.variance|fmt }}</td><td>{{ x.skewness|fmt }}</td><td>{{ x.iqr|fmt }}</td><td>{{ x.range|fmt }}</td><td>{{ x.outliers_flagged }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p class="muted">{{ r.topic.ddof_note }}</p>
+
+  <h3>Group comparison - {{ va }} ({{ t.units[va] }})</h3>
+  {% set cg = r.stats.comparison[va] %}
+  <table><tr><th>Group</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Min</th><th>Max</th></tr>
+    {% for g in [A, B] %}{% set x = cg.groups[g] %}
+    {% if x.insufficient %}<tr><td>{{ g }}</td><td>{{ x.n }}</td><td colspan="5">insufficient data</td></tr>
+    {% else %}<tr><td>{{ g }}</td><td>{{ x.n }}</td><td>{{ x.mean|fmt }}</td><td>{{ x.median|fmt }}</td><td>{{ x.std|fmt }}</td><td>{{ x.min|fmt }}</td><td>{{ x.max|fmt }}</td></tr>{% endif %}
+    {% endfor %}
+  </table>
+  {% if cg.difference %}<p>Mean difference ({{ A }} - {{ B }}): <b>{{ cg.difference.mean_difference|fmt }} {{ t.units[va] }}</b>
+     &middot; Cohen's d: <b>{{ cg.difference.cohens_d|fmt }}</b></p>{% endif %}
+  {% set c = r.stats.correlation %}
+  <p>Pearson r ({{ vb }} vs {{ va }}): <b>{{ c.pearson.r|fmt }}</b>{% if c.pearson.note %} ({{ c.pearson.note }}){% endif %}
+     &middot; Spearman &rho;: <b>{{ c.spearman.r|fmt }}</b> &middot; n = {{ c.n }}</p>
+
+  <h3>Static graphs</h3>
+  {% for f in r.figures %}
+  <div class="panel fig">
+    <h4>Figure {{ loop.index }} - {{ f.type }}: {{ f.title }}</h4>
+    <p class="muted">{{ f.question }}</p>
+    <img src="{{ url_for('protected_output', kind='static', filename=f.file) }}" alt="{{ f.title }}">
+    <p class="finding"><b>Finding:</b> {{ r.interpretation[f.key] }}</p>
+    <a href="{{ url_for('protected_output', kind='static', filename=f.file) }}" download>Download PNG</a>
+  </div>
+  {% endfor %}
+
+  <h3>Data animations</h3>
+  {% for a in r.animations %}
+  <div class="panel fig">
+    <h4>Animation {{ loop.index }}: {{ a.title }}</h4>
+    <p class="muted"><b>Frame variable:</b> {{ a.frame_variable }} <b>Scale:</b> {{ a.scale }}</p>
+    <iframe src="{{ url_for('protected_output', kind='animations', filename=a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+    <p class="finding"><b>What it shows:</b> {{ r.interpretation[a.key] }}</p>
+    <a href="{{ url_for('protected_output', kind='animations', filename=a.file) }}" download>Download HTML</a>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
