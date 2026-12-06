@@ -5,8 +5,9 @@ __pycache__/
 .env
 instance/
 *.db
+data/raw/
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
 *.sqlite
-*.sqlite3     
+*.sqlite3        

@@ -5,7 +5,18 @@
 <div class="panel"><h3>Dataset source</h3>
   <p>{{ t.dataset_name }} by {{ t.dataset_authors }}. {{ t.device }}.</p>
   <p><a href="{{ t.dataset_url }}">{{ t.dataset_url }}</a> &middot; DOI <a href="{{ t.dataset_doi }}">{{ t.dataset_doi }}</a><br>
-  License: {{ t.dataset_license }}. Data are measured, not synthetic. The files in <code>data/raw</code> are unmodified copies.</p></div>
+  License: {{ t.dataset_license }}. Data are measured, not synthetic. The files in <code>data/raw</code> are unmodified copies.</p> 
+    <p>
+        Contains information from the
+        <a href="https://physionet.org/content/wearable-device-dataset/1.0.1/">
+            Wearable Device Dataset from Induced Stress and Structured Exercise Sessions
+        </a>,
+        made available under the
+        <a href="https://opendatacommons.org/licenses/by/1-0/">
+            ODC Attribution License
+        </a>.
+    </p>  
+</div>
 <div class="panel"><h3>Processing steps</h3>
   <ol>
     <li><b>Load</b> - read HR.csv (1 Hz heart rate) and tags.csv (button marks) for every aerobic and anaerobic session; verify files exist.</li>
